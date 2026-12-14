@@ -100,6 +100,31 @@ tr:last-child td{border-bottom:none}
 .help-btn{background:var(--ink);color:var(--surface);border:none;font-weight:700;padding:10px 18px;box-shadow:0 6px 18px rgba(10,20,40,.2)}
 .help-btn:hover{opacity:.9}
 main{padding-bottom:140px}
+.lede-list{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.lede-list li{display:flex;flex-wrap:wrap;align-items:baseline;gap:.4em}
+.lede-list .vs{color:var(--muted);font-size:.85rem}
+.road{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.road li{display:grid;grid-template-columns:3.2em 1fr;gap:4px 12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.road li:last-child{border-bottom:none}
+.road .no{font-family:var(--f-math);color:var(--muted);font-size:1.05rem;grid-row:span 2}
+.road a{color:var(--ink);font-family:var(--f-display);font-weight:700;text-decoration:none}
+.road a:hover{text-decoration:underline}
+.road span{font-size:.92rem;color:var(--muted)}
+.goal{border-left:4px solid var(--tight);background:var(--surface);border-radius:0 12px 12px 0;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.goal p{font-size:.98rem}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.kv>*{background:var(--surface);padding:10px 14px;min-width:0;font-size:.93rem}
+.kv>b{font-family:var(--f-display);font-size:.9rem;white-space:nowrap}
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.check li{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.check input{margin-top:.45em;width:1.05em;height:1.05em;accent-color:var(--ok);flex:none}
+.check .from{font-size:.8rem;color:var(--muted);margin-left:.3em}
+.check details{font-size:.92rem;padding-left:1.9em}
+.check summary{cursor:pointer;color:var(--tight);font-size:.86rem}
+.check details p{margin-top:4px}
+.progress{font-size:.9rem;color:var(--muted)}
+a{color:var(--tight)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -109,7 +134,14 @@ main{padding-bottom:140px}
     <div>
       <span class="eyebrow">圏論入門 · double-category native</span>
       <h1>ダブル圏から始める圏論</h1>
-      <p class="lede">多くの入門は「対象と射」から始め、ダブル圏はずっと後に出てきます。でも実際の数学には、性質の違う二種類の矢がたいてい最初から並んでいます。写像と関係、環準同型と双加群、関手とプロ関手。ここでは最初から二種類を区別し、<b>正方形（セル）</b>を基本単位にして始めます。図の点はすべて触れます。</p>
+      <p class="lede">多くの入門は「対象と射」という<b>一種類の矢</b>から始め、ダブル圏はずっと後に出てきます。</p>
+      <p>でも実際の数学では、性質の違う<b>二種類の矢</b>が最初から並んでいることがよくあります。</p>
+      <ul class="lede-list">
+        <li><span class="t">写像</span><span class="vs">と</span><span class="l">関係</span></li>
+        <li><span class="t">環準同型</span><span class="vs">と</span><span class="l">双加群</span></li>
+        <li><span class="t">関手</span><span class="vs">と</span><span class="l">プロ関手</span></li>
+      </ul>
+      <p>この頁では最初から二種類を区別し、<b>正方形（セル）</b>を基本単位にして進みます。図の点はすべてタップして動かせます。</p>
     </div>
     <svg viewBox="0 0 240 190" aria-label="セルの模式図: 上辺R、下辺S、左辺f、右辺g">
       <defs><marker id="hh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--tight)"/></marker>
@@ -127,7 +159,53 @@ main{padding-bottom:140px}
     </svg>
   </header>
 
-  <section>
+  <section id="goal">
+    <h2>この頁のゴール</h2>
+    <div class="goal">
+      <p><b>「ダブル圏を理解した」とは、この頁では次の状態を指します。</b></p>
+      <p>具体的な四辺（関係と写像）を見て、セルがあるかどうかを判定し、セルを貼り合わせ、写像を関係として扱い直せる。そして同じ操作が <span class="mu">ℙ𝕣𝕠𝕗</span> や <span class="mu">𝕄𝕠𝕕</span> では何を意味するかを一つは言える。</p>
+      <p>確かめ方は、頁の最後にある<a href="#check">到達チェック</a>の7問に、頁を見ずに答えられることです。</p>
+    </div>
+    <h3>道のり</h3>
+    <ol class="road">
+      <li><span class="no">0</span><a href="#what">そもそもダブル圏とは</a><span>全体像：材料は4種類、合成は2方向、公理の中心は交換律</span></li>
+      <li><span class="no">§0</span><a href="#s0">登場人物</a><span>例として使う <span class="mu">ℝ𝕖𝕝</span>（集合・写像・関係）の約束</span></li>
+      <li><span class="no">§1</span><a href="#s1">横の合成</a><span>関係をつなぐ。結合律と単位律を手で確かめる</span></li>
+      <li><span class="no">§2</span><a href="#s2">セル</a><span>正方形があるかの判定。セルは「性質」。引き戻しとカルテシアンセル</span></li>
+      <li><span class="no">§3</span><a href="#s3">貼り合わせ</a><span>セルを横・縦に貼る。交換律</span></li>
+      <li><span class="no">§4</span><a href="#s4">写像は横の矢にもなる</a><span>コンパニオンとコンジョイント。単射・全射を随伴で言い直す</span></li>
+      <li><span class="no">§5</span><a href="#s5">他のダブル圏</a><span>同じ問いを別の分野に持ち込む</span></li>
+      <li><span class="no">✓</span><a href="#check">到達チェック</a><span>ゴールに届いたかを自分で確かめる</span></li>
+    </ol>
+    <p>前提知識は、集合・写像・関係（部分集合 <span class="m">R ⊆ A × B</span>）だけです。圏の定義を知らなくても読めます。</p>
+  </section>
+
+  <section id="what">
+    <h2>そもそもダブル圏とは</h2>
+    <p>一言でいうと、<b>対象</b>と、<b>二種類の矢</b>（縦・横）と、四辺をそれらの矢に囲まれた<b>正方形（セル）</b>からなる構造です。普通の圏が「点と矢」の世界なら、ダブル圏は「点と縦横の矢と面」の世界です。</p>
+    <div class="kv">
+      <b>対象</b><span>点。例：集合</span>
+      <b class="t">縦の矢</b><span>縦に合成できる矢。例：写像 <span class="m">A → C</span></span>
+      <b class="l">横の矢</b><span>横に合成できる矢。例：関係 <span class="m">A ⇸ B</span></span>
+      <b>セル</b><span>上下に横の矢、左右に縦の矢をもつ正方形。例：「上の関係を写像で運ぶと下の関係に入る」こと</span>
+    </div>
+    <p>これらには次の操作と約束があります。</p>
+    <div class="kv">
+      <b>縦の合成</b><span>縦の矢どうし、および上下に並んだセルどうしをつなげる（写像の合成 <span class="m t">g∘f</span>）</span>
+      <b>横の合成</b><span>横の矢どうし、および左右に並んだセルどうしをつなげる（関係の合成 <span class="m l">R;S</span>）</span>
+      <b>恒等</b><span>各対象に縦・横の恒等の矢があり、各矢に「何もしない」セルがある</span>
+      <b>結合律・単位律</b><span>どちらの向きの合成についても成り立つ（§1）</span>
+      <b>交換律</b><span>2×2 に並んだセルは、縦から貼っても横から貼っても同じ（§3）。ダブル圏らしさの中心</span>
+    </div>
+    <p>なぜ矢を二種類に分けるのか。写像と関係は、どちらも「<span class="m">A</span> から <span class="m">B</span> へのもの」ですが、ふるまいが違います。写像は各点から一本ずつ出て、合成しても写像のまま。関係は自由に線を引け、包含 <span class="m">R ⊆ S</span> という比べ方があります。これを一種類の矢に押し込めると、どちらかの性質が見えにくくなります。ダブル圏は、両方をそのまま並べ、つなぐ役目をセルに任せます。</p>
+    <div class="notes">
+      <div><h3>圏との関係</h3><p>圏 <span class="m">𝒞</span> があれば、縦も横も <span class="m">𝒞</span> の射、セルを可換正方形とするダブル圏 <span class="mu">𝕊𝕢(𝒞)</span> が作れます（§5）。圏はダブル圏の特別な場合として現れます。</p></div>
+      <div><h3>2-圏との関係</h3><p>縦の矢が恒等だけのセルを集めると、横の矢の間の「2-射」になり、2-圏が見えます（§2）。</p></div>
+      <div><h3>公理を覚える必要はない</h3><p>以下では <span class="mu">ℝ𝕖𝕝</span> で一つずつ手を動かします。公理は、触っているうちに「当然そうなる」ものとして出てきます。</p></div>
+    </div>
+  </section>
+
+  <section id="s0">
     <h2><span class="no">§0</span>登場人物</h2>
     <p>この頁の主役は、集合・写像・関係からなるダブル圏 <span class="mu">ℝ𝕖𝕝</span> です。縦横の向きの約束は文献で逆のこともありますが、ここでは縦を写像、横を関係にします。</p>
     <div class="legend">
@@ -138,7 +216,7 @@ main{padding-bottom:140px}
     </div>
   </section>
 
-  <section>
+  <section id="s1">
     <h2><span class="no">§1</span>横の合成：関係をつなぐ</h2>
     <p>横の矢どうしはつなげられます。<span class="m l">R</span> : <span class="m">A ⇸ B</span> と <span class="m l">S</span> : <span class="m">B ⇸ C</span> の合成 <span class="m l">R;S</span> は、ある <span class="m">b</span> を経由して <span class="m">a R b</span> かつ <span class="m">b S c</span> となる組 <span class="m">(a, c)</span> の全体です。下側の破線が合成の結果。</p>
     <div class="lab">
@@ -150,7 +228,7 @@ main{padding-bottom:140px}
     <p>恒等関係（対角線だけの関係）を挟んでも合成は変わらず、結合律 <span class="m">(R;S);T = R;(S;T)</span> も等号で成り立ちます。同じことをスパン <span class="m">A ← X → B</span> でやると「同型を除いて」しか成り立たず、擬ダブル圏と呼ばれるものになります。</p>
   </section>
 
-  <section>
+  <section id="s2">
     <h2><span class="no">§2</span>セル：正方形が主役</h2>
     <p>上辺 <span class="m l">R</span> : <span class="m">A ⇸ B</span>、下辺 <span class="m l">S</span> : <span class="m">C ⇸ D</span>、左辺 <span class="m t">f</span> : <span class="m">A → C</span>、右辺 <span class="m t">g</span> : <span class="m">B → D</span> の正方形にセルがあるのは、次が成り立つときです。</p>
     <div class="rule">a <span class="l">R</span> b &nbsp;⟹&nbsp; <span class="t">f</span>(a) <span class="l">S</span> <span class="t">g</span>(b)</div>
@@ -171,7 +249,7 @@ main{padding-bottom:140px}
     </div>
   </section>
 
-  <section>
+  <section id="s3">
     <h2><span class="no">§3</span>貼り合わせ</h2>
     <p>辺を共有する二つのセルは貼り合わせて一つの大きなセルにできます。外側の上辺は <span class="m l">R;R′</span>、下辺は <span class="m l">S;S′</span>。左右がどちらもセルなら外側もセルです。逆は成り立ちません。外側だけがセルになる例を探してみてください。</p>
     <div class="lab">
@@ -183,7 +261,7 @@ main{padding-bottom:140px}
     <p>縦にも同じように貼れます（写像の合成 <span class="m t">g∘f</span> が縦の辺になる）。2×2 に並んだセルは、先に縦に貼っても先に横に貼っても同じセルになります。この<b>交換律</b>がダブル圏の公理の中心です。</p>
   </section>
 
-  <section>
+  <section id="s4">
     <h2><span class="no">§4</span>写像は横の矢にもなる</h2>
     <p>写像 <span class="m t">f</span> : <span class="m">A → B</span> はグラフ <span class="m l">f<sub>*</sub></span> = {(a, f(a))} として関係にもなります。これを <span class="m t">f</span> の<b>コンパニオン</b>と呼びます。下の二つのセルは <span class="m t">f</span> が何であっても必ず存在し、貼り合わせると外側は恒等セルになります。縦の矢と横の矢が「同じもの」であることを、ダブル圏ではこうやって言います。</p>
     <div class="lab">
@@ -195,7 +273,7 @@ main{padding-bottom:140px}
     <p>逆向きのグラフ <span class="m l">f<sup>*</sup></span> = {(f(a), a)}（コンジョイント）も同様のセルをもち、横の矢として <span class="m l">f<sub>*</sub> ⊣ f<sup>*</sup></span> という随伴になります。上の読み出しで、単射・全射がこの随伴のどちらの不等号が等号になるかに対応しているのが確かめられます。</p>
   </section>
 
-  <section>
+  <section id="s5">
     <h2><span class="no">§5</span>同じ形をした他のダブル圏</h2>
     <p>ここで触った構造は <span class="mu">ℝ𝕖𝕝</span> に限りません。表の列を入れ替えて読むと、同じ問い（合成・セル・コンパニオン）がそれぞれの分野の具体的な問いになります。</p>
     <div class="tablewrap"><table>
@@ -209,6 +287,28 @@ main{padding-bottom:140px}
       </tbody>
     </table></div>
     <p>次に調べるなら、擬ダブル圏、エクイップメント（proarrow equipment）、仮想ダブル圏（virtual double category）、形式圏論（formal category theory）といった語が入口になります。</p>
+  </section>
+
+  <section id="check">
+    <h2><span class="no">✓</span>到達チェック</h2>
+    <p>頁を見ずに答えてから、答えを開いて確かめてください。全部に答えられたら、この頁の<a href="#goal">ゴール</a>に届いています。チェックはこのブラウザに保存されます。</p>
+    <ol class="check" id="checkList">
+      <li><label><input type="checkbox" data-k="q1"><span><span class="m">R</span> = {(1, x)} : {1,2} ⇸ {x, y}、<span class="m">S</span> = {(y, p)} : {x, y} ⇸ {p} のとき、合成 <span class="m">R;S</span> は？ <a class="from" href="#s1">§1</a></span></label>
+        <details><summary>答え</summary><p>空の関係。1 から出る線は x に着くが、x から出る線がないので、どの (a, c) もつながらない。</p></details></li>
+      <li><label><input type="checkbox" data-k="q2"><span>左右の縦の矢がどちらも恒等写像のとき、「セルがある」は何と同じ条件か？ <a class="from" href="#s2">§2</a></span></label>
+        <details><summary>答え</summary><p><span class="m">R ⊆ S</span>。条件 a R b ⟹ a S b がそのまま包含になる。</p></details></li>
+      <li><label><input type="checkbox" data-k="q3"><span><span class="mu">ℝ𝕖𝕝</span> で、一つの正方形にセルが二つ以上あり得ないのはなぜか？ <a class="from" href="#s2">§2</a></span></label>
+        <details><summary>答え</summary><p>セルは「a R b ⟹ f(a) S g(b)」が成り立つかどうかという<b>性質</b>で、追加のデータではないから。成り立つか成り立たないかの二択しかない。</p></details></li>
+      <li><label><input type="checkbox" data-k="q4"><span>引き戻し <span class="m">S(f, g)</span> がカルテシアンであるとは、上辺 <span class="m">R</span> について何が言えることか？ <a class="from" href="#s2">§2</a></span></label>
+        <details><summary>答え</summary><p>上辺 <span class="m">R</span>、下辺 <span class="m">S</span>、左右 <span class="m">f, g</span> のセルがある ⇔ <span class="m">R ⊆ S(f, g)</span>。つまり <span class="m">S(f, g)</span> はそのような上辺のうち最大のもので、他のセルはすべてこれを通る。</p></details></li>
+      <li><label><input type="checkbox" data-k="q5"><span>二つの正方形を横に貼ったとき、外側はセルなのに左側がセルでない例を一つ作れ。 <a class="from" href="#s3">§3</a></span></label>
+        <details><summary>答え</summary><p>例：右上の <span class="m">R′</span> を空の関係、左上の <span class="m">R</span> を空でない関係、左下の <span class="m">S</span> を空の関係にする。左は破れるが、外側の上辺 <span class="m">R;R′</span> は空なので外側は自動的にセル。</p></details></li>
+      <li><label><input type="checkbox" data-k="q6"><span>写像 <span class="m">f</span> が単射であること、全射であることを、<span class="m">f<sub>*</sub></span> と <span class="m">f<sup>*</sup></span> の合成で言い直せ。 <a class="from" href="#s4">§4</a></span></label>
+        <details><summary>答え</summary><p>常に <span class="m">id<sub>A</sub> ⊆ f<sub>*</sub>;f<sup>*</sup></span> と <span class="m">f<sup>*</sup>;f<sub>*</sub> ⊆ id<sub>B</sub></span> が成り立つ。前者が等号 ⇔ 単射、後者が等号 ⇔ 全射。</p></details></li>
+      <li><label><input type="checkbox" data-k="q7"><span><span class="mu">ℙ𝕣𝕠𝕗</span> では縦の矢・横の矢・セルはそれぞれ何か。<span class="mu">ℝ𝕖𝕝</span> との大きな違いは？ <a class="from" href="#s5">§5</a></span></label>
+        <details><summary>答え</summary><p>縦が関手、横がプロ関手、セルが自然変換。<span class="mu">ℝ𝕖𝕝</span> と違い、セルは性質ではなく<b>データ</b>で、一つの正方形に複数ありうる。</p></details></li>
+    </ol>
+    <p class="progress" id="checkProgress" aria-live="polite"></p>
   </section>
 </main>
 <aside class="help" aria-label="操作説明">
@@ -427,5 +527,11 @@ $('b4r').onclick=()=>{d4.funs.f.map=randFun(3,2);d4.sel=null;d4.render();};
 })();
 </script>
 
+<script>
+(()=>{const KEY='dc-intro-check';let st={};try{st=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+const boxes=[...document.querySelectorAll('#checkList input[type=checkbox]')],out=document.getElementById('checkProgress');
+const upd=()=>{const n=boxes.filter(b=>b.checked).length;out.textContent=n===boxes.length?`${n} / ${boxes.length}：ゴールに届きました。§5 の最後の語から先へ進めます。`:`${n} / ${boxes.length} 問に答えられた`;};
+boxes.forEach(b=>{b.checked=!!st[b.dataset.k];b.addEventListener('change',()=>{st[b.dataset.k]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}upd();});});upd();})();
+</script>
 </body>
 </html>
