@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>ダブル圏から始める圏論</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<style>
+/* Layout: one reading column of notebook-like sections; each lab = prose → live figure → status readout. Tight arrows (maps) are ink-blue, loose arrows (relations) amber, everywhere. */
+:root{
+  --bg:#F2F4F7; --surface:#FFFFFF; --ink:#18202C; --muted:#5B6676; --line:#D5DBE4;
+  --tight:#2F4FC9; --loose:#C0610C; --ok:#1E8757; --bad:#C9303B; --wash:#E7EBF2;
+  --f-display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11151C; --surface:#19202A; --ink:#E5E9F0; --muted:#98A3B3; --line:#2D3644;
+  --tight:#8FA5FF; --loose:#F3A44D; --ok:#4BC48A; --bad:#FF6B74; --wash:#1F2733; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#11151C; --surface:#19202A; --ink:#E5E9F0; --muted:#98A3B3; --line:#2D3644;
+  --tight:#8FA5FF; --loose:#F3A44D; --ok:#4BC48A; --bad:#FF6B74; --wash:#1F2733; color-scheme:dark}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:760px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:56px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.35;text-wrap:balance;margin:0}
+h1{font-size:clamp(2rem,6vw,2.9rem);font-weight:900;letter-spacing:.01em}
+h2{font-size:1.5rem;font-weight:700;display:flex;gap:.6em;align-items:baseline}
+h2 .no{font-family:var(--f-math);color:var(--muted);font-weight:400;font-size:1.1rem}
+h3{font-size:1.05rem}
+p{margin:0;max-width:65ch}
+section{display:flex;flex-direction:column;gap:18px}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+.m{font-family:var(--f-math);font-style:italic;font-size:1.08em}
+.mu{font-family:var(--f-math);font-size:1.08em}
+.t{color:var(--tight)} .l{color:var(--loose)}
+.hero{display:grid;grid-template-columns:1fr 220px;gap:28px;align-items:center}
+.hero>div{min-width:0;display:flex;flex-direction:column;gap:16px}
+.hero svg{width:100%;height:auto}
+@media (max-width:620px){.hero{grid-template-columns:1fr}.hero svg{max-width:240px}}
+.lede{font-size:1.06rem}
+.legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.legend>div{background:var(--surface);padding:14px 16px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.legend b{font-family:var(--f-display);font-size:.95rem}
+.legend span{font-size:.92rem;color:var(--muted)}
+@media (max-width:520px){.legend{grid-template-columns:1fr}}
+.lab{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:12px}
+.lab svg{width:100%;height:auto;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.hint{font-size:.82rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:.86rem;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;cursor:pointer;line-height:1.4}
+button:hover{border-color:var(--muted)}
+button:focus-visible,.dot:focus-visible{outline:2px solid var(--tight);outline-offset:2px}
+.status{background:var(--wash);border-radius:10px;padding:12px 14px;font-size:.93rem;display:flex;flex-direction:column;gap:6px;min-width:0}
+.status ul{margin:0;padding-left:1.2em}
+.verdict{font-weight:700}
+.verdict.ok{color:var(--ok)} .verdict.bad{color:var(--bad)}
+.rule{font-family:var(--f-math);font-size:1.25rem;text-align:center;padding:10px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.notes>div{border-left:3px solid var(--line);padding:2px 0 2px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.notes p{font-size:.93rem}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:.8rem;letter-spacing:.06em;color:var(--muted)}
+tr:last-child td{border-bottom:none}
+/* svg */
+.box{fill:var(--wash);stroke:var(--line)}
+.dot{cursor:pointer}
+.dot .hit{fill:transparent}
+.dot .c{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.dot text{fill:var(--ink);font:600 11px var(--f-math);text-anchor:middle;pointer-events:none}
+.dot.sel .c{fill:var(--ink)} .dot.sel text{fill:var(--surface)}
+.rel{fill:none;stroke:var(--loose);stroke-width:2;transition:stroke-width .15s}
+.rel.ro{stroke-dasharray:2 3}
+.rel.hot{stroke-width:4}
+.rel.bad{stroke:var(--bad);stroke-width:3}
+.comp{fill:none;stroke:var(--loose);stroke-width:2;stroke-dasharray:7 5;opacity:.75}
+.miss{fill:none;stroke:var(--bad);stroke-width:2;stroke-dasharray:4 4}
+.fun{stroke:var(--tight);stroke-width:1.8;fill:none;transition:stroke-width .15s}
+.fun.hot{stroke-width:3.4}
+.fun.ro{stroke-dasharray:3 3}
+.lab-set{fill:var(--ink);font:italic 600 17px var(--f-math)}
+.lab-rel{fill:var(--loose);font:italic 600 16px var(--f-math);text-anchor:middle}
+.lab-fun{fill:var(--tight);font:italic 600 16px var(--f-math)}
+.sq-ok{fill:var(--ok)} .sq-bad{fill:var(--bad)}
+.sq-big{font:600 26px var(--f-math);text-anchor:middle}
+.sq-small{font:700 11px var(--f-body);text-anchor:middle}
+.help{position:fixed;right:max(16px,calc(env(safe-area-inset-right,0px) + 12px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:20;display:flex;flex-direction:column;align-items:flex-end;gap:10px;max-width:calc(100vw - 32px)}
+.help-card{width:300px;max-width:100%;background:var(--surface);background:color-mix(in srgb,var(--surface) 70%,transparent);-webkit-backdrop-filter:blur(10px) saturate(1.2);backdrop-filter:blur(10px) saturate(1.2);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:0 10px 30px rgba(10,20,40,.18);display:flex;flex-direction:column;gap:10px;font-size:.88rem;line-height:1.6}
+.help-card h3{font-size:.95rem}
+.help-card ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.help-now{background:var(--wash);background:color-mix(in srgb,var(--wash) 75%,transparent);border-radius:8px;padding:8px 10px;font-size:.84rem}
+.help-now b{color:var(--tight)}
+.help-key{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.sw{display:inline-block;width:18px;height:0;border-top:2.5px solid;vertical-align:middle;margin-right:5px}
+.help-btn{background:var(--ink);color:var(--surface);border:none;font-weight:700;padding:10px 18px;box-shadow:0 6px 18px rgba(10,20,40,.2)}
+.help-btn:hover{opacity:.9}
+main{padding-bottom:140px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    <div>
+      <span class="eyebrow">圏論入門 · double-category native</span>
+      <h1>ダブル圏から始める圏論</h1>
+      <p class="lede">多くの入門は「対象と射」から始め、ダブル圏はずっと後に出てきます。でも実際の数学には、性質の違う二種類の矢がたいてい最初から並んでいます。写像と関係、環準同型と双加群、関手とプロ関手。ここでは最初から二種類を区別し、<b>正方形（セル）</b>を基本単位にして始めます。図の点はすべて触れます。</p>
+    </div>
+    <svg viewBox="0 0 240 190" aria-label="セルの模式図: 上辺R、下辺S、左辺f、右辺g">
+      <defs><marker id="hh" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--tight)"/></marker>
+      <marker id="hl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--loose)"/></marker></defs>
+      <g class="lab-set"><text x="28" y="40">A</text><text x="200" y="40">B</text><text x="28" y="164">C</text><text x="200" y="164">D</text></g>
+      <line x1="52" y1="34" x2="190" y2="34" style="stroke:var(--loose);stroke-width:2" marker-end="url(#hl)"/>
+      <line x1="121" y1="28" x2="121" y2="40" style="stroke:var(--loose);stroke-width:2"/>
+      <line x1="52" y1="158" x2="190" y2="158" style="stroke:var(--loose);stroke-width:2" marker-end="url(#hl)"/>
+      <line x1="121" y1="152" x2="121" y2="164" style="stroke:var(--loose);stroke-width:2"/>
+      <line x1="34" y1="52" x2="34" y2="140" style="stroke:var(--tight);stroke-width:2" marker-end="url(#hh)"/>
+      <line x1="206" y1="52" x2="206" y2="140" style="stroke:var(--tight);stroke-width:2" marker-end="url(#hh)"/>
+      <text class="lab-rel" x="121" y="20">R</text><text class="lab-rel" x="121" y="184">S</text>
+      <text class="lab-fun" x="16" y="102" text-anchor="middle">f</text><text class="lab-fun" x="224" y="102" text-anchor="middle">g</text>
+      <text x="121" y="106" class="sq-big" style="fill:var(--ink)">⇓</text>
+    </svg>
+  </header>
+
+  <section>
+    <h2><span class="no">§0</span>登場人物</h2>
+    <p>この頁の主役は、集合・写像・関係からなるダブル圏 <span class="mu">ℝ𝕖𝕝</span> です。縦横の向きの約束は文献で逆のこともありますが、ここでは縦を写像、横を関係にします。</p>
+    <div class="legend">
+      <div><b>対象</b><span>有限集合 <span class="m">A, B, …</span>。図では点の入った箱。</span></div>
+      <div><b class="t">縦の矢（tight）</b><span>写像 <span class="m t">f</span> : <span class="m">A → C</span>。各点からちょうど1本出る。</span></div>
+      <div><b class="l">横の矢（loose）</b><span>関係 <span class="m l">R</span> : <span class="m">A ⇸ B</span>。線は何本でも、0本でもよい。</span></div>
+      <div><b>セル</b><span>4辺に囲まれた正方形。上の関係を写像で運ぶと下の関係に収まるとき存在する。</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">§1</span>横の合成：関係をつなぐ</h2>
+    <p>横の矢どうしはつなげられます。<span class="m l">R</span> : <span class="m">A ⇸ B</span> と <span class="m l">S</span> : <span class="m">B ⇸ C</span> の合成 <span class="m l">R;S</span> は、ある <span class="m">b</span> を経由して <span class="m">a R b</span> かつ <span class="m">b S c</span> となる組 <span class="m">(a, c)</span> の全体です。下側の破線が合成の結果。</p>
+    <div class="lab">
+      <div class="hint"><span>点をタップして選ぶ → 隣の箱の点をタップで線を付け外し</span></div>
+      <svg id="fig1"></svg>
+      <div class="tools"><button id="b1r">ランダム</button><button id="b1c">全部消す</button></div>
+      <div class="status" id="st1" aria-live="polite"></div>
+    </div>
+    <p>恒等関係（対角線だけの関係）を挟んでも合成は変わらず、結合律 <span class="m">(R;S);T = R;(S;T)</span> も等号で成り立ちます。同じことをスパン <span class="m">A ← X → B</span> でやると「同型を除いて」しか成り立たず、擬ダブル圏と呼ばれるものになります。</p>
+  </section>
+
+  <section>
+    <h2><span class="no">§2</span>セル：正方形が主役</h2>
+    <p>上辺 <span class="m l">R</span> : <span class="m">A ⇸ B</span>、下辺 <span class="m l">S</span> : <span class="m">C ⇸ D</span>、左辺 <span class="m t">f</span> : <span class="m">A → C</span>、右辺 <span class="m t">g</span> : <span class="m">B → D</span> の正方形にセルがあるのは、次が成り立つときです。</p>
+    <div class="rule">a <span class="l">R</span> b &nbsp;⟹&nbsp; <span class="t">f</span>(a) <span class="l">S</span> <span class="t">g</span>(b)</div>
+    <p><span class="mu">ℝ𝕖𝕝</span> では一つの正方形にセルは高々一つ。セルは追加のデータではなく、四辺がもつ<b>性質</b>です。破れている箇所は赤で、本来必要な <span class="m l">S</span> の線は赤い破線で示します。</p>
+    <div class="lab">
+      <div class="hint"><span>横の隣の点 → 関係の線を付け外し</span><span>上下の点 → 写像の行き先を変更</span></div>
+      <svg id="fig2"></svg>
+      <div class="tools">
+        <button id="b2a">セルになる例</button><button id="b2b">破れた例</button>
+        <button id="b2s">S を像まで広げる</button><button id="b2p">R を S の引き戻しにする</button><button id="b2r">ランダム</button>
+      </div>
+      <div class="status" id="st2" aria-live="polite"></div>
+    </div>
+    <div class="notes">
+      <div><h3>縦が恒等写像なら</h3><p>セルがある ⇔ <span class="m l">R ⊆ S</span>。関係どうしの「2-射」です。横の矢と細いセルだけを取り出すと2-圏が見えます。</p></div>
+      <div><h3>横が恒等関係なら</h3><p>セルがある ⇔ <span class="m t">f = g</span>。普通の圏の可換図式は、こういう細いセルを貼り合わせたものとして現れます。</p></div>
+      <div><h3>引き戻し</h3><p><span class="m">S(f, g) = {(a,b) | f(a) S g(b)}</span> は <span class="m l">S</span> を写像で制限した関係。このセルは<b>カルテシアン</b>で、同じ <span class="m">f, g, S</span> をもつ他のセルはすべてこれを通ります。どの関係も制限できるダブル圏をエクイップメントと呼びます。</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="no">§3</span>貼り合わせ</h2>
+    <p>辺を共有する二つのセルは貼り合わせて一つの大きなセルにできます。外側の上辺は <span class="m l">R;R′</span>、下辺は <span class="m l">S;S′</span>。左右がどちらもセルなら外側もセルです。逆は成り立ちません。外側だけがセルになる例を探してみてください。</p>
+    <div class="lab">
+      <div class="hint"><span>操作は §2 と同じ</span></div>
+      <svg id="fig3"></svg>
+      <div class="tools"><button id="b3a">両方セルの例</button><button id="b3r">ランダム</button></div>
+      <div class="status" id="st3" aria-live="polite"></div>
+    </div>
+    <p>縦にも同じように貼れます（写像の合成 <span class="m t">g∘f</span> が縦の辺になる）。2×2 に並んだセルは、先に縦に貼っても先に横に貼っても同じセルになります。この<b>交換律</b>がダブル圏の公理の中心です。</p>
+  </section>
+
+  <section>
+    <h2><span class="no">§4</span>写像は横の矢にもなる</h2>
+    <p>写像 <span class="m t">f</span> : <span class="m">A → B</span> はグラフ <span class="m l">f<sub>*</sub></span> = {(a, f(a))} として関係にもなります。これを <span class="m t">f</span> の<b>コンパニオン</b>と呼びます。下の二つのセルは <span class="m t">f</span> が何であっても必ず存在し、貼り合わせると外側は恒等セルになります。縦の矢と横の矢が「同じもの」であることを、ダブル圏ではこうやって言います。</p>
+    <div class="lab">
+      <div class="hint"><span>中央の縦の矢 <span class="m t">f</span> だけ編集できます（上段中央の点 → 下段中央の点）</span><span>点線は他から決まる辺</span></div>
+      <svg id="fig4"></svg>
+      <div class="tools"><button id="b4r">f をランダムに</button></div>
+      <div class="status" id="st4" aria-live="polite"></div>
+    </div>
+    <p>逆向きのグラフ <span class="m l">f<sup>*</sup></span> = {(f(a), a)}（コンジョイント）も同様のセルをもち、横の矢として <span class="m l">f<sub>*</sub> ⊣ f<sup>*</sup></span> という随伴になります。上の読み出しで、単射・全射がこの随伴のどちらの不等号が等号になるかに対応しているのが確かめられます。</p>
+  </section>
+
+  <section>
+    <h2><span class="no">§5</span>同じ形をした他のダブル圏</h2>
+    <p>ここで触った構造は <span class="mu">ℝ𝕖𝕝</span> に限りません。表の列を入れ替えて読むと、同じ問い（合成・セル・コンパニオン）がそれぞれの分野の具体的な問いになります。</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>ダブル圏</th><th>対象</th><th>縦（tight）</th><th>横（loose）</th><th>セル</th></tr></thead>
+      <tbody>
+        <tr><td class="mu">ℝ𝕖𝕝</td><td>集合</td><td>写像</td><td>関係</td><td>包含（性質）</td></tr>
+        <tr><td class="mu">𝕊𝕡𝕒𝕟</td><td>集合</td><td>写像</td><td>スパン <span class="m">A←X→B</span></td><td>スパンの間の写像</td></tr>
+        <tr><td class="mu">ℙ𝕣𝕠𝕗</td><td>小圏</td><td>関手</td><td>プロ関手</td><td>自然変換</td></tr>
+        <tr><td class="mu">𝕄𝕠𝕕</td><td>環</td><td>環準同型</td><td>双加群</td><td>両側線形写像</td></tr>
+        <tr><td class="mu">𝕊𝕢(𝒞)</td><td>圏 <span class="m">𝒞</span> の対象</td><td>射</td><td>射</td><td>可換正方形</td></tr>
+      </tbody>
+    </table></div>
+    <p>次に調べるなら、擬ダブル圏、エクイップメント（proarrow equipment）、仮想ダブル圏（virtual double category）、形式圏論（formal category theory）といった語が入口になります。</p>
+  </section>
+</main>
+<aside class="help" aria-label="操作説明">
+  <div class="help-card" id="helpCard">
+    <h3>操作のしかた</h3>
+    <ol>
+      <li>点をタップして選ぶ（黒く塗られる）</li>
+      <li><b>横</b>の隣の箱の点をタップ → 関係の線を付ける／外す</li>
+      <li><b>上下</b>の箱の点をタップ → 写像の行き先をそこに変える</li>
+      <li>同じ点をもう一度タップで選択解除</li>
+    </ol>
+    <div class="help-now" id="helpNow" aria-live="polite">いまは何も選んでいません。</div>
+    <div class="help-key"><span><i class="sw" style="border-color:var(--loose)"></i>関係（横）</span><span><i class="sw" style="border-color:var(--tight)"></i>写像（縦）</span><span><i class="sw" style="border-color:var(--bad);border-top-style:dashed"></i>足りない線</span><span>点線は自動で決まる辺</span></div>
+  </div>
+  <button class="help-btn" id="helpBtn" aria-expanded="true" aria-controls="helpCard">操作説明を閉じる</button>
+</aside>
+
+<script>
+(()=>{
+const NS='http://www.w3.org/2000/svg';
+const COL=170, ROW=180, X0=88, Y0=112, DOT=24;
+let UID=0,LAST=null;
+const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);par&&par.appendChild(e);return e;};
+const K=(a,b)=>a+','+b;
+const unK=k=>k.split(',').map(Number);
+const compose=(P,Q)=>{const o=new Set();for(const p of P){const[a,b]=unK(p);for(const q of Q){const[b2,c]=unK(q);if(b===b2)o.add(K(a,c));}}return o;};
+const rel=(...ps)=>new Set(ps.map(p=>K(p[0],p[1])));
+const viol=(Rp,Sp,f,g)=>{const v=[];for(const k of Rp){const[a,b]=unK(k);if(!Sp.has(K(f[a],g[b])))v.push([a,b]);}return v.sort((x,y)=>x[0]-y[0]||x[1]-y[1]);};
+const rnd=n=>Math.floor(Math.random()*n);
+const sub=(S,i)=>`<span class="m">${S.toLowerCase()}<sub>${i+1}</sub></span>`;
+const setEq=(A,B)=>A.size===B.size&&[...A].every(x=>B.has(x));
+const subset=(A,B)=>[...A].every(x=>B.has(x));
+
+function diagram(svg,cfg){
+  const m=Object.assign({sel:null,uid:'d'+(++UID),svg},cfg);
+  m.R=id=>{const r=m.rels[id];return r.derived?r.derived(m):r.pairs;};
+  m.F=id=>{const f=m.funs[id];return f.derived?f.derived(m):f.map;};
+  m.n=(r,c)=>m.sets[m.grid[r][c]];
+  m.render=()=>draw(m);
+  draw(m);return m;
+}
+const half=n=>((n-1)*DOT)/2+14;
+const pos=(m,r,c,i)=>({x:X0+c*COL-((m.n(r,c)-1)*DOT)/2+i*DOT,y:Y0+r*ROW});
+const arc=(p,q,s)=>{const h=22+0.2*Math.abs(q.x-p.x);return `M${p.x} ${p.y+s*11}C${p.x} ${p.y+s*(11+h)} ${q.x} ${q.y+s*(11+h)} ${q.x} ${q.y+s*11}`;};
+
+function squares(m){
+  const out=[],rows=m.grid.length,cols=m.grid[0].length;
+  for(let r=0;r<rows-1;r++)for(let c=0;c<cols-1;c++){
+    const top=m.h[K(r,c)],bot=m.h[K(r+1,c)],lf=m.v[K(r,c)],rf=m.v[K(r,c+1)];
+    if(top&&bot&&lf&&rf){out.push({r,c,top,bot,lf,rf,v:viol(m.R(top),m.R(bot),m.F(lf),m.F(rf))});}
+  }
+  return out;
+}
+
+function draw(m){
+  const svg=m.svg;svg.textContent='';
+  const rows=m.grid.length,cols=m.grid[0].length;
+  const W=X0+(cols-1)*COL+80,H=Y0+(rows-1)*ROW+(rows>1||m.composite?92:40);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const defs=mk('defs',{},svg);
+  const mar=mk('marker',{id:m.uid+'a',viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto'},defs);
+  mk('path',{d:'M0 0L10 5L0 10z',style:'fill:var(--tight)'},mar);
+  const side=r=>rows===1?-1:(r===0?-1:1);
+  const sel=m.sel;
+  const sq=squares(m);
+  const bad=new Set(),miss=new Map();
+  for(const s of sq){const f=m.F(s.lf),g=m.F(s.rf);for(const[a,b]of s.v){bad.add(K(s.r,s.c)+'|'+K(a,b));miss.set(K(s.r+1,s.c)+'|'+K(f[a],g[b]),{r:s.r+1,c:s.c,a:f[a],b:g[b]});}}
+  const gRel=mk('g',{},svg),gFun=mk('g',{},svg),gBox=mk('g',{},svg),gTxt=mk('g',{},svg);
+  // relations
+  for(const key in m.h){
+    const[r,c]=unK(key),id=m.h[key],P=m.R(id),s=side(r),ro=!!m.rels[id].derived;
+    for(const k of P){const[a,b]=unK(k);
+      let cls='rel'+(ro?' ro':'');
+      if(bad.has(key+'|'+k))cls+=' bad';
+      if(sel&&sel.r===r&&((sel.c===c&&sel.i===a)||(sel.c===c+1&&sel.i===b)))cls+=' hot';
+      mk('path',{d:arc(pos(m,r,c,a),pos(m,r,c+1,b),s),class:cls},gRel);}
+    const t=mk('text',{x:X0+c*COL+COL/2,y:Y0+r*ROW+s*80+(s>0?10:0),class:'lab-rel'},gTxt);t.textContent=m.rels[id].label||id;
+  }
+  for(const v of miss.values()){mk('path',{d:arc(pos(m,v.r,v.c,v.a),pos(m,v.r,v.c+1,v.b),side(v.r)),class:'miss'},gRel);}
+  if(m.composite){const cp=m.composite,P=cp.ids.map(m.R).reduce(compose);
+    for(const k of P){const[a,c]=unK(k);mk('path',{d:arc(pos(m,cp.r,cp.from,a),pos(m,cp.r,cp.to,c),1),class:'comp'},gRel);}
+    const t=mk('text',{x:X0+(cp.from+cp.to)*COL/2,y:Y0+cp.r*ROW+90,class:'lab-rel'},gTxt);t.textContent=cp.label;}
+  // functions
+  for(const key in m.v){
+    const[r,c]=unK(key),id=m.v[key],f=m.F(id),ro=!!m.funs[id].derived;
+    f.forEach((b,a)=>{const p=pos(m,r,c,a),q=pos(m,r+1,c,b);
+      let cls='fun'+(ro?' ro':'');
+      if(sel&&sel.c===c&&((sel.r===r&&sel.i===a)||(sel.r===r+1&&sel.i===b)))cls+=' hot';
+      mk('line',{x1:p.x,y1:p.y+12,x2:q.x,y2:q.y-13,class:cls,'marker-end':`url(#${m.uid}a)`},gFun);});
+    const hw=Math.max(half(m.n(r,c)),half(m.n(r+1,c)));
+    const x=c===0?X0-hw-10:X0+c*COL+hw+10;
+    const t=mk('text',{x,y:Y0+r*ROW+ROW/2-30,class:'lab-fun','text-anchor':c===0?'end':'start'},gTxt);t.textContent=m.funs[id].label||id;
+  }
+  // boxes + dots
+  m.grid.forEach((row,r)=>row.forEach((S,c)=>{if(!S)return;
+    const n=m.sets[S],hw=half(n),cx=X0+c*COL,cy=Y0+r*ROW;
+    mk('rect',{x:cx-hw,y:cy-16,width:hw*2,height:32,rx:16,class:'box'},gBox);
+    const t=mk('text',{x:cx-hw-7,y:cy+6,class:'lab-set','text-anchor':'end'},gTxt);t.textContent=S;
+    for(let i=0;i<n;i++){const p=pos(m,r,c,i);
+      const d=mk('g',{class:'dot'+(sel&&sel.r===r&&sel.c===c&&sel.i===i?' sel':''),tabindex:0,role:'button','aria-label':`${S} の ${i+1}`,'data-k':`${r}-${c}-${i}`},gBox);
+      mk('circle',{cx:p.x,cy:p.y,r:13,class:'hit'},d);mk('circle',{cx:p.x,cy:p.y,r:10,class:'c'},d);
+      const tx=mk('text',{x:p.x,y:p.y+4},d);tx.textContent=i+1;
+      d.addEventListener('click',()=>tap(m,r,c,i));
+      d.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();m.focusKey=`${r}-${c}-${i}`;tap(m,r,c,i);}});
+    }}));
+  // square verdicts
+  for(const s of sq){const x=X0+s.c*COL+COL/2,y=Y0+s.r*ROW+ROW/2+12,ok=!s.v.length;
+    const a=mk('text',{x,y,class:'sq-big '+(ok?'sq-ok':'sq-bad')},gTxt);a.textContent=ok?'⇓':'✕';
+    const b=mk('text',{x,y:y+18,class:'sq-small '+(ok?'sq-ok':'sq-bad')},gTxt);b.textContent=ok?'セル':'セルなし';}
+  if(m.focusKey){const e=svg.querySelector(`[data-k="${m.focusKey}"]`);e&&e.focus();m.focusKey=null;}
+  if(m===LAST)updateHelp(m);
+  if(m.status)m.statusEl.innerHTML=m.status(m,sq);
+}
+
+function tap(m,r,c,i){
+  if(LAST&&LAST!==m){LAST.sel=null;LAST.render();}
+  LAST=m;
+  const s=m.sel;
+  if(!s){m.sel={r,c,i};return m.render();}
+  if(s.r===r&&s.c===c){m.sel=s.i===i?null:{r,c,i};return m.render();}
+  let done=false;
+  if(s.r===r&&Math.abs(s.c-c)===1){const id=m.h[K(r,Math.min(s.c,c))];
+    if(id&&!m.rels[id].derived){const a=s.c<c?s.i:i,b=s.c<c?i:s.i,P=m.rels[id].pairs,k=K(a,b);P.has(k)?P.delete(k):P.add(k);done=true;}}
+  else if(s.c===c&&Math.abs(s.r-r)===1){const id=m.v[K(Math.min(s.r,r),c)];
+    if(id&&!m.funs[id].derived){const a=s.r<r?s.i:i,b=s.r<r?i:s.i;m.funs[id].map[a]=b;done=true;}}
+  if(!done)m.sel={r,c,i};
+  m.render();
+}
+const randRel=(n1,n2,p=.35)=>{const s=new Set();for(let a=0;a<n1;a++)for(let b=0;b<n2;b++)if(Math.random()<p)s.add(K(a,b));return s;};
+const randFun=(n1,n2)=>Array.from({length:n1},()=>rnd(n2));
+const $=id=>document.getElementById(id);
+function updateHelp(m){const el=$('helpNow');if(!el)return;const s=m.sel;
+  if(!s){el.innerHTML='いまは何も選んでいません。';return;}
+  const S=m.grid[s.r][s.c],tips=[];
+  const hl=m.h[K(s.r,s.c-1)],hr=m.h[K(s.r,s.c)],vd=m.v[K(s.r,s.c)],vu=m.v[K(s.r-1,s.c)];
+  const lab=x=>{const L=x.label||'';return Array.isArray(L)?L[0]+'<sub>'+L[1]+'</sub>':(L||'');};
+  if(hl&&!m.rels[hl].derived)tips.push(`左の箱の点で <span class="l m">${lab(m.rels[hl])||hl}</span> の線を付け外し`);
+  if(hr&&!m.rels[hr].derived)tips.push(`右の箱の点で <span class="l m">${lab(m.rels[hr])||hr}</span> の線を付け外し`);
+  if(vd&&!m.funs[vd].derived)tips.push(`下の箱の点で <span class="t m">${vd}</span>(${sub(S,s.i)}) を変更`);
+  if(vu&&!m.funs[vu].derived)tips.push(`上の箱の点からこの点へ <span class="t m">${vu}</span> を向け直す`);
+  el.innerHTML=`<b>${S} の ${s.i+1}</b> を選択中。`+(tips.length?'<br>'+tips.join('<br>'):'<br>この点から編集できる辺はありません。別の点を選んでください。');}
+(()=>{const b=$('helpBtn'),c=$('helpCard');let open=true;
+  try{if(localStorage.getItem('dbl-help')==='0')open=false;}catch(e){}
+  const set=v=>{open=v;c.hidden=!v;b.textContent=v?'操作説明を閉じる':'? 操作説明';b.setAttribute('aria-expanded',v);try{localStorage.setItem('dbl-help',v?'1':'0');}catch(e){}};
+  set(open);b.onclick=()=>set(!open);})();
+const ok=t=>`<div class="verdict ok">✓ ${t}</div>`, ng=t=>`<div class="verdict bad">✕ ${t}</div>`;
+
+/* §1 composition */
+const d1=diagram($('fig1'),{
+  sets:{A:3,B:3,C:3},grid:[['A','B','C']],h:{'0,0':'R','0,1':'S'},v:{},
+  rels:{R:{pairs:rel([0,0],[0,1],[1,2],[2,2])},S:{pairs:rel([0,1],[1,0],[2,2],[2,0])}},funs:{},
+  composite:{r:0,from:0,to:2,ids:['R','S'],label:'R;S'},statusEl:$('st1'),
+  status:m=>{const R=m.R('R'),S=m.R('S'),C=compose(R,S);
+    if(!C.size)return `<div><b>R;S は空関係</b>です。どの経路も B でつながっていません。</div>`;
+    const rows=[...C].map(unK).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(([a,c])=>{
+      const w=[];for(let b=0;b<m.sets.B;b++)if(R.has(K(a,b))&&S.has(K(b,c)))w.push(sub('B',b));
+      return `<li>${sub('A',a)} <span class="l">R;S</span> ${sub('C',c)}　経由 ${w.join(', ')}</li>`;});
+    return `<div><b>R;S</b> には ${C.size} 組あります。</div><ul>${rows.join('')}</ul>`;}
+});
+$('b1r').onclick=()=>{d1.rels.R.pairs=randRel(3,3,.4);d1.rels.S.pairs=randRel(3,3,.4);d1.sel=null;d1.render();};
+$('b1c').onclick=()=>{d1.rels.R.pairs=new Set();d1.rels.S.pairs=new Set();d1.sel=null;d1.render();};
+
+/* §2 cells */
+const d2=diagram($('fig2'),{
+  sets:{A:3,B:3,C:2,D:3},grid:[['A','B'],['C','D']],h:{'0,0':'R','1,0':'S'},v:{'0,0':'f','0,1':'g'},
+  rels:{R:{pairs:rel([0,0],[1,1],[2,1])},S:{pairs:rel([0,0],[1,1],[1,2])}},
+  funs:{f:{map:[0,0,1]},g:{map:[0,1,1]}},statusEl:$('st2'),
+  status:(m,sq)=>{const s=sq[0],f=m.F('f'),g=m.F('g');
+    if(!s.v.length)return ok('セルがあります')+`<div><span class="l">R</span> の ${m.R('R').size} 本の線は、すべて写像で運ぶと <span class="l">S</span> の線に重なります。</div>`;
+    return ng('セルはありません')+`<ul>${s.v.map(([a,b])=>`<li>${sub('A',a)} <span class="l">R</span> ${sub('B',b)} ですが、<span class="t">f</span>(${sub('A',a)}) = ${sub('C',f[a])}、<span class="t">g</span>(${sub('B',b)}) = ${sub('D',g[b])} が <span class="l">S</span> で結ばれていません</li>`).join('')}</ul>`;}
+});
+const reset2=(R,S,f,g)=>{d2.rels.R.pairs=R;d2.rels.S.pairs=S;d2.funs.f.map=f;d2.funs.g.map=g;d2.sel=null;d2.render();};
+$('b2a').onclick=()=>reset2(rel([0,0],[1,1],[2,1]),rel([0,0],[0,1],[1,1],[1,2]),[0,0,1],[0,1,1]);
+$('b2b').onclick=()=>reset2(rel([0,0],[1,1],[2,1]),rel([0,0],[1,1],[1,2]),[0,0,1],[0,1,1]);
+$('b2s').onclick=()=>{const f=d2.F('f'),g=d2.F('g');for(const k of d2.R('R')){const[a,b]=unK(k);d2.rels.S.pairs.add(K(f[a],g[b]));}d2.render();};
+$('b2p').onclick=()=>{const f=d2.F('f'),g=d2.F('g'),S=d2.R('S'),P=new Set();for(let a=0;a<3;a++)for(let b=0;b<3;b++)if(S.has(K(f[a],g[b])))P.add(K(a,b));d2.rels.R.pairs=P;d2.render();};
+$('b2r').onclick=()=>reset2(randRel(3,3,.3),randRel(2,3,.5),randFun(3,2),randFun(3,3));
+
+/* §3 pasting */
+const d3=diagram($('fig3'),{
+  sets:{A:2,B:3,C:2,X:2,Y:2,Z:2},grid:[['A','B','C'],['X','Y','Z']],
+  h:{'0,0':'R','0,1':'R2','1,0':'S','1,1':'S2'},v:{'0,0':'f','0,1':'g','0,2':'h'},
+  rels:{R:{pairs:rel([0,0],[1,2])},R2:{pairs:rel([0,0],[2,1]),label:'R′'},S:{pairs:rel([0,0],[1,1])},S2:{pairs:rel([0,0],[1,1]),label:'S′'}},
+  funs:{f:{map:[0,1]},g:{map:[0,1,1]},h:{map:[0,1]}},statusEl:$('st3'),
+  status:(m,sq)=>{const L=sq[0],Rt=sq[1];
+    const top=compose(m.R('R'),m.R('R2')),bot=compose(m.R('S'),m.R('S2'));
+    const ov=viol(top,bot,m.F('f'),m.F('h'));
+    const line=(name,okk)=>`<div class="verdict ${okk?'ok':'bad'}">${okk?'✓':'✕'} ${name}</div>`;
+    let msg=line('左の正方形',!L.v.length)+line('右の正方形',!Rt.v.length)+line(`外側（上辺 R;R′ = ${top.size} 本、下辺 S;S′ = ${bot.size} 本）`,!ov.length);
+    if(!ov.length&&(L.v.length||Rt.v.length))msg+=`<div><b>見つけました。</b>外側はセルなのに内側が破れています。貼り合わせは真ん中の集合 <span class="m">B</span> の情報を捨てるので、こういうことが起きます。</div>`;
+    else if(!L.v.length&&!Rt.v.length)msg+=`<div>両方がセルなので、外側も必ずセルです。</div>`;
+    return msg;}
+});
+$('b3a').onclick=()=>{Object.assign(d3.rels.R,{pairs:rel([0,0],[1,2])});d3.rels.R2.pairs=rel([0,0],[2,1]);d3.rels.S.pairs=rel([0,0],[1,1]);d3.rels.S2.pairs=rel([0,0],[1,1]);d3.funs.f.map=[0,1];d3.funs.g.map=[0,1,1];d3.funs.h.map=[0,1];d3.sel=null;d3.render();};
+$('b3r').onclick=()=>{d3.rels.R.pairs=randRel(2,3);d3.rels.R2.pairs=randRel(3,2);d3.rels.S.pairs=randRel(2,2,.5);d3.rels.S2.pairs=randRel(2,2,.5);d3.funs.f.map=randFun(2,2);d3.funs.g.map=randFun(3,2);d3.funs.h.map=randFun(2,2);d3.sel=null;d3.render();};
+
+/* §4 companions */
+const diag=n=>{const s=new Set();for(let i=0;i<n;i++)s.add(K(i,i));return s;};
+const graph=m=>new Set(m.funs.f.map.map((b,a)=>K(a,b)));
+const d4=diagram($('fig4'),{
+  sets:{A:3,B:2},grid:[['A','A','B'],['A','B','B']],
+  h:{'0,0':'iA','0,1':'fs','1,0':'fs2','1,1':'iB'},v:{'0,0':'idA','0,1':'f','0,2':'idB'},
+  rels:{iA:{derived:m=>diag(m.sets.A),label:'id'},iB:{derived:m=>diag(m.sets.B),label:'id'},fs:{derived:graph,label:'f₊'},fs2:{derived:graph,label:'f₊'}},
+  funs:{idA:{derived:m=>[...Array(m.sets.A).keys()],label:'id'},idB:{derived:m=>[...Array(m.sets.B).keys()],label:'id'},f:{map:[0,1,1]}},
+  statusEl:$('st4'),
+  status:m=>{const f=m.funs.f.map,G=graph(m),Gc=new Set([...G].map(k=>{const[a,b]=unK(k);return K(b,a);}));
+    const unitC=compose(G,Gc),counitC=compose(Gc,G);
+    const inj=setEq(unitC,diag(3)),sur=setEq(counitC,diag(2));
+    return `<div><span class="l">f<sub>*</sub></span> = { ${f.map((b,a)=>`(${sub('A',a)}, ${sub('B',b)})`).join(', ')} }</div>
+    <div><span class="l">f<sup>*</sup></span> = { ${f.map((b,a)=>`(${sub('B',b)}, ${sub('A',a)})`).join(', ')} }</div>
+    <div class="verdict ok">✓ 二つのセルは常に存在し、貼り合わせは恒等セル</div>
+    <div class="verdict ${inj?'ok':'bad'}">${inj?'✓':'✕'} id<sub>A</sub> = f<sub>*</sub>;f<sup>*</sup>（常に ⊆。等号 ⇔ 単射）</div>
+    <div class="verdict ${sur?'ok':'bad'}">${sur?'✓':'✕'} f<sup>*</sup>;f<sub>*</sub> = id<sub>B</sub>（常に ⊆。等号 ⇔ 全射）</div>`;}
+});
+$('b4r').onclick=()=>{d4.funs.f.map=randFun(3,2);d4.sel=null;d4.render();};
+})();
+</script>
+
+</body>
+</html>
