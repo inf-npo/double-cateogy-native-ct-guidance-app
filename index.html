@@ -5,15 +5,36 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>ダブル圏から始める圏論</title>
+<meta name="description" content="写像と関係、環準同型と双加群、関手とプロ関手。性質の違う二種類の矢を最初から区別し、正方形（セル）を基本単位にして学ぶ、図に触れながら進む圏論入門。">
+<meta name="theme-color" content="#11151C">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://inf-npo.github.io/double-cateogy-native-ct-guidance-app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ダブル圏から始める圏論">
+<meta property="og:title" content="ダブル圏から始める、触れる圏論">
+<meta property="og:description" content="写像と関係、環準同型と双加群、関手とプロ関手。性質の違う二種類の矢を最初から区別し、正方形（セル）を基本単位にして学ぶ、図に触れながら進む圏論入門。">
+<meta property="og:url" content="https://inf-npo.github.io/double-cateogy-native-ct-guidance-app/">
+<meta property="og:image" content="https://inf-npo.github.io/double-cateogy-native-ct-guidance-app/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="写像と関係、環準同型と双加群、関手とプロ関手。セルの図と「ダブル圏から始める、触れる圏論」の文字">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ダブル圏から始める、触れる圏論">
+<meta name="twitter:description" content="写像と関係、環準同型と双加群、関手とプロ関手。性質の違う二種類の矢を最初から区別し、正方形（セル）を基本単位にして学ぶ、図に触れながら進む圏論入門。">
+<meta name="twitter:image" content="https://inf-npo.github.io/double-cateogy-native-ct-guidance-app/ogp.png">
+<meta name="twitter:image:alt" content="写像と関係、環準同型と双加群、関手とプロ関手。セルの図と「ダブル圏から始める、触れる圏論」の文字">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@100;200;300;400;700&family=STIX+Two+Text:ital,wght@0,400;0,600;1,400;1,600&display=swap">
 <style>
 /* Layout: one reading column of notebook-like sections; each lab = prose → live figure → status readout. Tight arrows (maps) are ink-blue, loose arrows (relations) amber, everywhere. */
 :root{
   --bg:#F2F4F7; --surface:#FFFFFF; --ink:#18202C; --muted:#5B6676; --line:#D5DBE4;
   --tight:#2F4FC9; --loose:#C0610C; --ok:#1E8757; --bad:#C9303B; --wash:#E7EBF2;
-  --f-display:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
-  --f-body:"BIZ UDPGothic","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
+  --f-display:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+  --f-body:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic",system-ui,sans-serif;
   --f-math:"STIX Two Text","Cambria Math","Times New Roman",serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -23,14 +44,15 @@
   --bg:#11151C; --surface:#19202A; --ink:#E5E9F0; --muted:#98A3B3; --line:#2D3644;
   --tight:#8FA5FF; --loose:#F3A44D; --ok:#4BC48A; --bad:#FF6B74; --wash:#1F2733; color-scheme:dark}
 html{background:var(--bg)}
-body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.8;font-weight:300;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 main{max-width:760px;margin:0 auto;padding-block:40px 80px;display:flex;flex-direction:column;gap:56px}
 h1,h2,h3{font-family:var(--f-display);line-height:1.35;text-wrap:balance;margin:0}
-h1{font-size:clamp(2rem,6vw,2.9rem);font-weight:900;letter-spacing:.01em}
-h2{font-size:1.5rem;font-weight:700;display:flex;gap:.6em;align-items:baseline}
+h1{font-size:clamp(2rem,6vw,2.9rem);font-weight:100;letter-spacing:.01em;word-break:keep-all}
+b,strong{font-weight:700}
+h2{font-size:1.5rem;font-weight:200;display:flex;gap:.6em;align-items:baseline}
 h2 .no{font-family:var(--f-math);color:var(--muted);font-weight:400;font-size:1.1rem}
-h3{font-size:1.05rem}
+h3{font-size:1.05rem;font-weight:400}
 p{margin:0;max-width:65ch}
 section{display:flex;flex-direction:column;gap:18px}
 .eyebrow{font-size:.78rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
@@ -171,7 +193,7 @@ a{color:var(--tight)}
   <header class="hero">
     <div>
       <span class="eyebrow">圏論入門 · double-category native</span>
-      <h1>ダブル圏から始める圏論</h1>
+      <h1>ダブル圏から<wbr>始める圏論</h1>
       <p class="lede">多くの入門は「対象と射」という<b>一種類の矢</b>から始め、ダブル圏はずっと後に出てきます。</p>
       <p>でも実際の数学では、性質の違う<b>二種類の矢</b>が最初から並んでいることがよくあります。</p>
       <ul class="lede-list">
@@ -734,7 +756,7 @@ const items=[...document.querySelectorAll('#glossary [data-aliases]')];if(!items
 const map=new Map();items.forEach(it=>it.dataset.aliases.split('|').forEach(a=>map.set(a,it)));
 const esc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const re=new RegExp([...map.keys()].sort((a,b)=>b.length-a.length).map(esc).join('|'),'gu');
-const SKIP='svg,h1,h2,h3,th,button,summary,a,.status,.hint,.help,#glossary,#refs,.term,.no,.stepno,.cap,script,style';
+const SKIP='.eyebrow,svg,h1,h2,h3,th,button,summary,a,.status,.hint,.help,#glossary,#refs,.term,.no,.stepno,.cap,script,style';
 const seen=new Map();
 const walker=document.createTreeWalker(document.querySelector('main'),NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest(SKIP)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
 const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
